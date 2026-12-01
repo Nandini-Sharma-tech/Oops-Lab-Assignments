@@ -1,0 +1,53 @@
+
+#include <iostream>
+#include <map>
+#include <string>
+using namespace std;
+
+int main()
+{
+    map<int, string> students;
+
+    int n, roll, searchRoll;
+    string name;
+
+    cout << "Enter number of students: ";
+    cin >> n;
+
+    // Insert student records
+    for (int i = 0; i < n; i++)
+    {
+        cout << "Enter roll number: ";
+        cin >> roll;
+
+        cout << "Enter name: ";
+        cin >> name;
+
+        students[roll] = name;
+    }
+
+    // Display all records
+    cout << "\nStudent Records:\n";
+
+    for (auto x : students)
+    {
+        cout << "Roll No: " << x.first;
+        cout << " Name: " << x.second << endl;
+    }
+
+    // Search student
+    cout << "\nEnter roll number to search: ";
+    cin >> searchRoll;
+
+    if (students.find(searchRoll) != students.end())
+    {
+        cout << "Student Found!" << endl;
+        cout << "Name: " << students[searchRoll];
+    }
+    else
+    {
+        cout << "Student Not Found!";
+    }
+
+    return 0;
+}
